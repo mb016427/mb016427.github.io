@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZOOX - Test Payment</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:20px">
+<h2 style="text-align:center">ZOOX - Test Payment</h2>
+<div style="text-align:center">
+<button id="b" style="font-size:20px;padding:14px 28px;border-radius:12px;border:0;background:#7b2ff7;color:#fff">Pay 0.01 Pi</button>
+</div>
+<div id="o" style="font-size:15px;line-height:1.6;margin-top:18px;word-break:break-word"></div>
+<script>
+Pi.init({version:"2.0", sandbox:true});
+var o=document.getElementById('o');
+function line(k,v){ var d=document.createElement('div'); d.innerHTML='<b>'+k+':</b> '+(v===null||v===undefined?'-':String(v)); o.appendChild(d); }
+document.getElementById('b').onclick=function(){
+  o.innerHTML='...';
+  Pi.authenticate(['username','payments','wallet_address'], function(p){}).then(function(auth){
+    return fetch('https://zoox-minnet.vercel.app/api/pay4',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({accessToken:auth.accessToken})
+    });
+  }).then(function(r){ return r.json(); }).then(function(j){
+    o.innerHTML='';
+    line('payOk', j.payOk);
+    line('paymentId', j.paymentId);
+    line('payStatus', j.payStatus);
+    line('payErr', j.payErr);
+    line('payData', j.payData ? JSON.stringify(j.payData) : null);
+    line('user', j.username);
+    line('hasWallet', j.hasWallet);
+    line('meStatus', j.meStatus);
+    line('meErr', j.meErr);
+  }).catch(function(e){ o.textContent='ERR: '+(e&&e.message?e.message:JSON.stringify(e)); });
+};
+</script>
+</body></html>
