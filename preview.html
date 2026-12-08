@@ -1214,6 +1214,7 @@ function screenSell(){
   h+='<div class="steps">'+[1,2,3].map(i=>'<i class="'+(STEP>=i?'on':'')+'"></i>').join('')+'</div>'+
      '<div class="steps-lbl">'+[t('step1'),t('step2'),t('step3')].map((x,i)=>STEP===i+1?'<b>'+esc(x)+'</b>':'<span>'+esc(x)+'</span>').join('')+'</div>';
   if(EDITID)h+='<div class="wrap" style="padding-top:6px"><button class="btn q sm" data-cancel-edit style="width:auto">'+esc(L('إلغاء التعديل','Cancel edit'))+'</button></div>';
+  if(EDITID&&EDITNEEDPRICE)h+='<div class="wrap" style="padding-top:10px"><div class="reqnote" style="margin-top:0">'+ic('info')+'<div><b>'+esc(L('الإعلان ده سعره صفر','This listing has no price'))+'</b>'+esc(t('price_zero'))+'</div></div></div>';
   if(STEP===1){
     h+='<div class="form"><div class="field"><label>'+esc(t('ph_title'))+' · <span style="font-weight:500;color:var(--mut)">'+esc(t('ph_max'))+'</span></label>'+
       '<div class="ups">'+PHOTOS.map((src,i)=>'<div class="up" data-setcover="'+i+'"><img src="'+src+'" alt="">'+
@@ -1258,8 +1259,8 @@ function screenSell(){
         :(has(DRAFT.price)?('<bdi dir="ltr">'+num(DRAFT.price)+' π</bdi>'):esc(t('rev_req'))),
       (DRAFT.kind!=='adopt'&&!has(DRAFT.price))?1:0]);
     h+='<div class="form">'+
-      '<div class="field"><label>'+esc(t('f_price'))+(DRAFT.kind!=='adopt'?'<span class="lbl-req'+((TRIED&&needPrice)?' on':'')+'">'+esc(t('rev_req'))+'</span>':'')+'</label>'+
-      '<div class="priceinp'+((TRIED&&needPrice)?' bad':'')+'"><input id="d-price" type="number" inputmode="numeric" min="0" placeholder="" value="'+esc(DRAFT.price)+'" '+(DRAFT.kind==='adopt'?'disabled':'')+'><span>π</span></div>'+
+      '<div class="field"><label>'+esc(t('f_price'))+(DRAFT.kind!=='adopt'?'<span class="lbl-req'+(((TRIED||EDITNEEDPRICE)&&needPrice)?' on':'')+'">'+esc(t('rev_req'))+'</span>':'')+'</label>'+
+      '<div class="priceinp'+(((TRIED||EDITNEEDPRICE)&&needPrice)?' bad':'')+'"><input id="d-price" type="number" inputmode="numeric" min="0" placeholder="" value="'+esc(DRAFT.price)+'" '+(DRAFT.kind==='adopt'?'disabled':'')+'><span>π</span></div>'+
       '<div class="hint">'+esc(DRAFT.kind==='adopt'?t('adopt_note'):t('f_price_h'))+'</div></div>'+
       '<div class="review"><div class="ph'+(cover?'':' empty')+'">'+
         (cover?'<img src="'+cover+'" alt="">':'<span>'+ic('camera')+'</span><span>'+esc(t('rev_no_photo'))+'</span>')+
@@ -1388,7 +1389,7 @@ function legalFoot(){
    ============================================================ */
 let MY={state:'idle',items:[],err:''};
 let BUSY=null;
-let EDITID=null, EDITORIG=null;
+let EDITID=null, EDITORIG=null, EDITNEEDPRICE=false;
 const REV_TYPE={dog:'dogs',cat:'cats',bird:'birds',rabbit:'rabbits',other:'fish'};
 
 function zapi(action,extra){
@@ -1518,6 +1519,7 @@ function startEdit(id){
   const it=(MY.items||[]).find(x=>x.id===id);
   if(!it){toast(t('gone_t'));return}
   EDITID=id;EDITORIG=editSnapshot(it);
+  EDITNEEDPRICE=(it.kind!=='adoption'&&!(Number(it.price_pi)>0));
   DRAFT={
     type:REV_TYPE[it.animal_type]||'other',
     kind:(it.kind==='adoption')?'adopt':'sale',
@@ -1727,7 +1729,7 @@ document.addEventListener('click',e=>{
   const sdb=tgt.closest('[data-sold]');if(sdb){doSold(sdb.getAttribute('data-sold'));return}
   const dyb=tgt.closest('[data-del-yes]');if(dyb){doRemove(dyb.getAttribute('data-del-yes'));return}
   if(tgt.closest('[data-mine-retry]')){mineLoad(true);return}
-  if(tgt.closest('[data-cancel-edit]')){EDITID=null;EDITORIG=null;STEP=1;TRIED=0;location.hash='#/my';go();return}
+  if(tgt.closest('[data-cancel-edit]')){EDITID=null;EDITORIG=null;EDITNEEDPRICE=false;STEP=1;TRIED=0;location.hash='#/my';go();return}
   const pi=tgt.closest('[data-pi-login]');
   if(pi){piLogin();return}
   const ct=tgt.closest('[data-contact]');
@@ -1833,7 +1835,7 @@ function publish(){
   if(!title){TRIED=1;STEP=2;draftSave();go();toast(t('req'));return}
   const isSale=(DRAFT.kind!=='adopt');
   const priceTxt=String(DRAFT.price==null?'':DRAFT.price).trim();
-  if(isSale&&priceTxt===''){TRIED=1;STEP=3;draftSave();go();toast(t('req_price'));return}
+  if(isSale&&priceTxt===''){TRIED=1;STEP=3;draftSave();go();toast(EDITNEEDPRICE?t('price_zero'):t('req_price'));return}
   if(isSale&&!(Number(priceTxt)>0)){TRIED=1;STEP=3;draftSave();go();toast(t('price_zero'));return}
   draftSave();
   if(!CFG.SIGNED_IN){openSheet('needpi');return}
@@ -1865,7 +1867,7 @@ function publish(){
     .then(()=>{
       DRAFT=Object.assign({},DRAFT0,{city:CITY});STEP=1;TRIED=0;
       try{LS.removeItem('zoox.draft')}catch(e){}
-      if(editing){EDITID=null;EDITORIG=null;toast(t('save_ok'));mineLoad(true);location.hash='#/my';return}
+      if(editing){EDITID=null;EDITORIG=null;EDITNEEDPRICE=false;toast(t('save_ok'));mineLoad(true);location.hash='#/my';return}
       toast(t('pub_ok'));mineLoad(true);
       return loadAll().then(()=>{location.hash='#/browse'});
     })
