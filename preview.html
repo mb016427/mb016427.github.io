@@ -1831,31 +1831,59 @@ function piLogin(){
    ============================================================ */
 const AT={dogs:'dog',cats:'cat',pigeons:'bird',birds:'bird',rabbits:'rabbit',fish:'other',other:'other'};
 function dataUrlBlob(u){return fetch(u).then(function(r){return r.blob()})}
-function randFolder(){
-  const a='abcdefghijklmnopqrstuvwxyz0123456789';let s='';
-  try{const b=new Uint8Array(10);crypto.getRandomValues(b);for(let i=0;i<b.length;i++)s+=a[b[i]%a.length]}
-  catch(e){for(let i=0;i<10;i++)s+=a[Math.floor(Math.random()*a.length)]}
-  return 'l/'+s;
+function bytesOfDataUrl(u){return Math.round((String(u).length-22)*0.75)}
+/* re-encode locally when a photo would exceed the 1 MB upload cap */
+function shrinkDataUrl(src,targetBytes){
+  return new Promise(function(res){
+    var im=new Image();
+    im.onload=function(){
+      var w=im.width,h=im.height,scale=0.85,q=0.62;
+      (function attempt(){
+        var cw=Math.max(1,Math.round(w*scale)),ch=Math.max(1,Math.round(h*scale));
+        var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
+        cv.getContext('2d').drawImage(im,0,0,cw,ch);
+        var out=cv.toDataURL('image/jpeg',q);
+        if(bytesOfDataUrl(out)<=targetBytes)return res(out);
+        if(scale>0.45){scale-=0.15;q=Math.max(0.4,q-0.08);return attempt()}
+        return res(out);
+      })();
+    };
+    im.onerror=function(){res(src)};
+    im.src=src;
+  });
 }
-/* uploads every captured photo, never rejects: a failed photo must not stop a publish */
-function uploadPhotos(list){
+/* one photo per request, raw bytes through the function, verified by the Pi token */
+function uploadOne(src,token){
+  return dataUrlBlob(src).then(function(blob){
+    if(blob.size>900*1024){
+      return shrinkDataUrl(src,900*1024).then(dataUrlBlob).then(function(b2){return b2},function(){return blob});
+    }
+    return blob;
+  }).then(function(blob){
+    return fetch(CFG.URL+'/functions/v1/zoo-post-listing',{
+      method:'POST',
+      headers:{'Content-Type':'image/jpeg','x-pi-token':token,apikey:CFG.KEY,Authorization:'Bearer '+CFG.KEY},
+      body:blob
+    }).then(function(r){
+      return r.text().then(function(tx){
+        var j=null;try{j=JSON.parse(tx)}catch(e){}
+        if(!r.ok||!j||!j.path){
+          var err=new Error((j&&(j.code||j.message))||('HTTP '+r.status));
+          err.code=(j&&j.code)||'';throw err;
+        }
+        return j.path;
+      });
+    });
+  });
+}
+/* never rejects: a failed photo must not stop a publish */
+function uploadPhotos(list,token){
   const out={paths:[],failed:0};
   if(!list||!list.length)return Promise.resolve(out);
-  const folder=randFolder();
   let chain=Promise.resolve();
-  list.forEach(function(src,i){
+  list.forEach(function(src){
     chain=chain.then(function(){
-      const name=folder+'/'+i+'.jpg';
-      return dataUrlBlob(src).then(function(blob){
-        return fetch(CFG.URL+'/storage/v1/object/'+CFG.BUCKET+'/'+name,{
-          method:'POST',
-          headers:{apikey:CFG.KEY,Authorization:'Bearer '+CFG.KEY,'Content-Type':'image/jpeg','x-upsert':'false','cache-control':'3600'},
-          body:blob
-        });
-      }).then(function(r){
-        if(!r.ok)throw new Error('upload '+r.status);
-        out.paths.push(name);
-      }).catch(function(){out.failed++;});
+      return uploadOne(src,token).then(function(p){out.paths.push(p)}).catch(function(){out.failed++});
     });
   });
   return chain.then(function(){return out});
@@ -1897,7 +1925,7 @@ function publish(){
   const photoSet=(PHOTOS||[]).slice(0,6);
   BUSY='publish';
   if(photoSet.length)toast(L('بنرفع الصور…','Uploading photos…'));
-  uploadPhotos(photoSet).then(function(up){
+  uploadPhotos(photoSet,tok).then(function(up){
     if(up.paths.length)fields.p_images=up.paths;
     if(up.failed){
       window.Z_PHOWARN=(photoSet.length-up.failed)+'/'+photoSet.length;
