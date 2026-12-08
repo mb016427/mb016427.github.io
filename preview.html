@@ -577,7 +577,7 @@ ar:{
   del_yes:'احذفه',del_ok:'اتشال من البحث',sold_ok:'اتعلّم إنه اتباع',
   edit_t:'تعديل الإعلان',save:'احفظ التعديلات',save_ok:'التعديلات اتحفظت',saving:'بنحفظ…',
   price_zero:'السعر لازم يكون أكبر من صفر. لو بتبنّي، اختار تبنّي.',mine_err:'مش قادرين نجيب إعلاناتك دلوقتي.',my_loading:'بنجهز إعلاناتك…',
-  gone_t:'الإعلان مش موجود',
+  gone_t:'الإعلان مش موجود',working:'بنشغّل…',gone_toast:'الإعلان ده مش موجود في حسابك. حدّثنا القائمة.',
   f_kind:'الإعلان ده بيع ولا تبنّي؟',
   review_t:'راجع إعلانك',publish:'انشر الإعلان',back:'رجوع',next:'التالي',
   req:'اكتب عنوان للإعلان الأول',req_price:'اكتب سعر أو اختار تبنّي',
@@ -673,7 +673,7 @@ en:{
   del_yes:'Delete it',del_ok:'Removed from search',sold_ok:'Marked as sold',
   edit_t:'Edit listing',save:'Save changes',save_ok:'Changes saved',saving:'Saving…',
   price_zero:'A sale needs a price above zero. If it is free, choose adoption.',mine_err:'We could not load your listings.',my_loading:'Loading your listings…',
-  gone_t:'That listing is gone',
+  gone_t:'That listing is gone',working:'Working…',gone_toast:'That listing is no longer in your account. We refreshed the list.',
   f_kind:'Is this a sale or an adoption?',
   review_t:'Check your listing',publish:'Publish listing',back:'Back',next:'Next',
   req:'Add a title first',req_price:'Set a price or choose adoption',
@@ -1387,6 +1387,7 @@ function legalFoot(){
    create | update | remove | mine   (contract v4, live)
    ============================================================ */
 let MY={state:'idle',items:[],err:''};
+let BUSY=null;
 let EDITID=null, EDITORIG=null;
 const REV_TYPE={dog:'dogs',cat:'cats',bird:'birds',rabbit:'rabbits',other:'fish'};
 
@@ -1428,6 +1429,13 @@ function mdate(s){
 }
 function mrow(it){
   const own=(it.images&&it.images[0])?imgUrl(it.images[0]):'';
+  const busy=(BUSY===it.id);
+  if(busy){
+    return '<div class="mrow" style="opacity:.6">'+
+      '<div class="th">'+(own?'<img src="'+own+'" alt="">':ic('camera'))+'</div>'+
+      '<div class="bd"><b>'+esc(it.title||'—')+'</b>'+
+        '<div class="mm">'+esc(t('working'))+'</div></div></div>';
+  }
   return '<div class="mrow">'+
     '<div class="th">'+(own?'<img src="'+own+'" alt="">':ic('camera'))+'</div>'+
     '<div class="bd"><b>'+esc(it.title||'—')+'</b>'+
@@ -1485,7 +1493,7 @@ function screenDel(id){
     '<div class="reqnote">'+ic('info')+'<div><b>'+esc(t('del_h'))+'</b>'+esc(t('del_b'))+'</div></div>'+
     '<div style="display:flex;gap:10px;padding-top:18px">'+
       '<button class="btn o" data-go="#/my" style="flex:none">'+esc(t('back'))+'</button>'+
-      '<button class="btn" data-del-yes="'+esc(it.id)+'" style="flex:1">'+ic('x')+esc(t('del_yes'))+'</button>'+
+      '<button class="btn" data-del-yes="'+esc(it.id)+'" style="flex:1"'+(BUSY===it.id?' disabled style="flex:1;opacity:.6"':'')+'>'+ic('x')+esc(BUSY===it.id?t('working'):t('del_yes'))+'</button>'+
     '</div></div><div class="gap"></div>';
   return [h,'v'];
 }
@@ -1523,15 +1531,25 @@ function startEdit(id){
   STEP=2;TRIED=0;draftSave();location.hash='#/sell';go();
 }
 
+function goneMsg(e){
+  const m=String((e&&(e.code||e.message))||'');
+  if(/NOT_FOUND|LISTING_REQUIRED/i.test(m)){toast(t('gone_toast'));return true}
+  toast(String((e&&(e.hint||e.message))||e));
+  return false;
+}
 function doSold(id){
+  if(BUSY)return;
+  BUSY=id;go();
   zapi('update',{p_id:id,p_status:'sold'})
-    .then(()=>{toast(t('sold_ok'));mineLoad(true)})
-    .catch(e=>{toast(String((e&&(e.hint||e.message))||e));mineLoad(true)});
+    .then(()=>{BUSY=null;toast(t('sold_ok'));mineLoad(true)})
+    .catch(e=>{BUSY=null;goneMsg(e);mineLoad(true)});
 }
 function doRemove(id){
+  if(BUSY)return;
+  BUSY=id;go();
   zapi('remove',{p_id:id})
-    .then(()=>{toast(t('del_ok'));mineLoad(true);location.hash='#/my'})
-    .catch(e=>{toast(String((e&&(e.hint||e.message))||e));mineLoad(true);location.hash='#/my'});
+    .then(()=>{BUSY=null;toast(t('del_ok'));mineLoad(true);location.hash='#/my'})
+    .catch(e=>{BUSY=null;goneMsg(e);mineLoad(true);location.hash='#/my'});
 }
 </script>
 <script>
