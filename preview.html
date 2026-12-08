@@ -362,6 +362,18 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 .lbl-req.on{color:var(--accent)}
 .inp.bad{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .priceinp.bad{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.mrow{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px;box-shadow:var(--sh1);margin-bottom:11px}
+.mrow .th{width:66px;height:66px;border-radius:15px;overflow:hidden;flex:none;background:var(--accent-soft);display:grid;place-items:center;color:var(--mut)}
+.mrow .th img{width:100%;height:100%;object-fit:cover}
+.mrow .bd{flex:1;min-width:0}
+.mrow .bd b{font-size:13.5px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mm{font-size:11.5px;color:var(--mut);margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:500}
+.mrow .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.mrow .acts button{font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--ink);display:inline-flex;gap:5px;align-items:center}
+.mrow .acts button.dg{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}
+.stchip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:9px;background:var(--mint);color:var(--ink)}
+.stchip.sold{background:var(--accent-soft);color:var(--accent2)}
+.stchip.hid{background:var(--line);color:var(--mut)}
 
 
 /* ---------- photo uploader ---------- */
@@ -559,6 +571,13 @@ ar:{
   f_desc_h:'اكتب عن طبعه، أكله، تطعيماته، وسبب البيع. الكلام الواضح بيقرّب المشتري.',
   f_price:'السعر بـ π',f_price_h:'سيبها فاضية لو تبنّي',
   rev_no_title:'لسه مفيش عنوان',rev_no_photo:'لسه مفيش صور',rev_req:'مطلوب',rev_miss_h:'ناقص حاجتين قبل النشر',rev_miss_b:'العنوان والسعر لازم يكونوا مكتوبين. اللي مش مكتوب مش هيتحفظ ولا هيتخمّن.',rev_desc_tip:'الوصف مش إجباري، بس بيساعد اللي بيسأل.',rev_kind:'نوع الإعلان',
+  st_active:'نشط',st_sold:'تم البيع',st_hidden:'مخفي',st_removed:'محذوف',
+  act_edit:'تعديل',act_sold:'تم البيع',act_del:'حذف',
+  del_t:'حذف الإعلان',del_h:'هيحصل إيه',del_b:'هيتشال من البحث ومن صفحتك العامة، ومش هيبان لأي حد بيدوّر. هيفضل في حسابك متعلّم إنه محذوف، وتقدر تلاقيه هنا في إعلاناتي.',
+  del_yes:'احذفه',del_ok:'اتشال من البحث',sold_ok:'اتعلّم إنه اتباع',
+  edit_t:'تعديل الإعلان',save:'احفظ التعديلات',save_ok:'التعديلات اتحفظت',saving:'بنحفظ…',
+  price_zero:'السعر لازم يكون أكبر من صفر. لو بتبنّي، اختار تبنّي.',mine_err:'مش قادرين نجيب إعلاناتك دلوقتي.',my_loading:'بنجهز إعلاناتك…',
+  gone_t:'الإعلان مش موجود',
   f_kind:'الإعلان ده بيع ولا تبنّي؟',
   review_t:'راجع إعلانك',publish:'انشر الإعلان',back:'رجوع',next:'التالي',
   req:'اكتب عنوان للإعلان الأول',req_price:'اكتب سعر أو اختار تبنّي',
@@ -590,7 +609,7 @@ ar:{
   new_badge:'جديد',adopt_badge:'تبنّي',boost_badge:'مميز',
   pi_only:'التطبيق ده شغال جوه Pi Browser.',
   ph_title:'صور الحيوان',ph_add:'ضيف صورة',ph_cover:'الغلاف',ph_max:'٦ صور كحد أقصى',
-  ph_note:'صورك بتفضل على جهازك في المسودة. رفعها للسوق محتاج تخزين على السيرفر، وده لسه مش مفعّل.',
+  ph_note:'صورك بتفضل على جهازك دلوقتي. رفع الصور للسوق جاي في التحديث اللي بعده، فانشر عادي من غير صور لحد ما يوصل.',
   ph_remove:'شيل الصورة',en_text:'النص ده كتبه البائع بالإنجليزي',
   back_home:'ارجع للرئيسية',go_browse:'اتفرج على السوق',
   home_trust_t:'ليه الناس بتثق في ZOOX',
@@ -648,6 +667,13 @@ en:{
   f_desc_h:'Temperament, food, vaccinations, why you are selling. Clear words bring buyers.',
   f_price:'Price in π',f_price_h:'Leave empty for adoption',
   rev_no_title:'No title yet',rev_no_photo:'No photos yet',rev_req:'Required',rev_miss_h:'Two things missing',rev_miss_b:'A title and a price have to be written. Nothing is filled in for you.',rev_desc_tip:'A description is optional, but it helps buyers ask fewer questions.',rev_kind:'Listing type',
+  st_active:'Active',st_sold:'Sold',st_hidden:'Hidden',st_removed:'Removed',
+  act_edit:'Edit',act_sold:'Mark sold',act_del:'Delete',
+  del_t:'Delete listing',del_h:'What happens',del_b:'It comes out of search and off your public page, so buyers cannot find it. It stays in your account marked as removed, and you will still find it here in My listings.',
+  del_yes:'Delete it',del_ok:'Removed from search',sold_ok:'Marked as sold',
+  edit_t:'Edit listing',save:'Save changes',save_ok:'Changes saved',saving:'Saving…',
+  price_zero:'A sale needs a price above zero. If it is free, choose adoption.',mine_err:'We could not load your listings.',my_loading:'Loading your listings…',
+  gone_t:'That listing is gone',
   f_kind:'Is this a sale or an adoption?',
   review_t:'Check your listing',publish:'Publish listing',back:'Back',next:'Next',
   req:'Add a title first',req_price:'Set a price or choose adoption',
@@ -679,7 +705,7 @@ en:{
   new_badge:'New',adopt_badge:'Adopt',boost_badge:'Featured',
   pi_only:'This app runs inside Pi Browser.',
   ph_title:'Photos of the animal',ph_add:'Add a photo',ph_cover:'Cover',ph_max:'Up to 6 photos',
-  ph_note:'Your photos stay on this device with the draft. Uploading them to the market needs server storage, which is not switched on yet.',
+  ph_note:'Your photos stay on this device for now. Photo upload to the market is coming in the next update, so go ahead and publish without photos until it lands.',
   ph_remove:'Remove photo',en_text:'Written in English by the seller',
   back_home:'Back home',go_browse:'Browse the market',
   home_trust_t:'Why people trust ZOOX',
@@ -1184,9 +1210,10 @@ function copyTxt(txt){
 function screenSell(){
   const u=CFG.SIGNED_IN&&CFG.USER&&CFG.USER.username;
   const qs=Number(Q.get('step'));if(qs>=1&&qs<=3&&!window._qsDone){STEP=qs;window._qsDone=1}
-  let h=phead('#/',t('sell_t'));
+  let h=phead('#/',EDITID?t('edit_t'):t('sell_t'));
   h+='<div class="steps">'+[1,2,3].map(i=>'<i class="'+(STEP>=i?'on':'')+'"></i>').join('')+'</div>'+
      '<div class="steps-lbl">'+[t('step1'),t('step2'),t('step3')].map((x,i)=>STEP===i+1?'<b>'+esc(x)+'</b>':'<span>'+esc(x)+'</span>').join('')+'</div>';
+  if(EDITID)h+='<div class="wrap" style="padding-top:6px"><button class="btn q sm" data-cancel-edit style="width:auto">'+esc(L('إلغاء التعديل','Cancel edit'))+'</button></div>';
   if(STEP===1){
     h+='<div class="form"><div class="field"><label>'+esc(t('ph_title'))+' · <span style="font-weight:500;color:var(--mut)">'+esc(t('ph_max'))+'</span></label>'+
       '<div class="ups">'+PHOTOS.map((src,i)=>'<div class="up" data-setcover="'+i+'"><img src="'+src+'" alt="">'+
@@ -1250,7 +1277,7 @@ function screenSell(){
   h+='<div class="wrap" style="padding-top:18px"><div style="display:flex;gap:10px">'+
      (STEP>1?'<button class="btn o" data-stepback style="flex:none">'+esc(t('back'))+'</button>':'')+
      (STEP<3?'<button class="btn g" data-stepnext style="flex:1">'+esc(t('next'))+ic('back','flip')+'</button>'
-            :'<button class="btn" data-publish style="flex:1">'+ic('check')+esc(t('publish'))+'</button>')+
+            :'<button class="btn" data-publish style="flex:1">'+ic('check')+esc(EDITID?t('save'):t('publish'))+'</button>')+
      '</div></div><div class="gap"></div>';
   return [h,''];
 }
@@ -1356,6 +1383,159 @@ function legalFoot(){
 </script>
 <script>
 /* ============================================================
+   SELLER API — one transport: POST zoo-post-listing with p_action
+   create | update | remove | mine   (contract v4, live)
+   ============================================================ */
+let MY={state:'idle',items:[],err:''};
+let EDITID=null, EDITORIG=null;
+const REV_TYPE={dog:'dogs',cat:'cats',bird:'birds',rabbit:'rabbits',other:'fish'};
+
+function zapi(action,extra){
+  const tok=String((CFG.USER&&CFG.USER.token)||'');
+  const body=Object.assign({p_action:action,p_token:tok},extra||{});
+  return fetch(CFG.URL+'/functions/v1/zoo-post-listing',{
+    method:'POST',
+    headers:{'Content-Type':'application/json',apikey:CFG.KEY,Authorization:'Bearer '+CFG.KEY},
+    body:JSON.stringify(body)
+  }).then(r=>r.text().then(tx=>{
+    let j=null;try{j=JSON.parse(tx)}catch(e){}
+    if(!r.ok){
+      const err=new Error((j&&(j.message||j.code))||('HTTP '+r.status));
+      err.code=(j&&j.code)||'';err.hint=(j&&j.hint)||'';throw err;
+    }
+    return j||{};
+  }));
+}
+
+function mineLoad(force){
+  if(!CFG.SIGNED_IN){MY={state:'gate',items:[],err:''};return}
+  if(MY.state==='loading')return;
+  MY.state='loading';if(force)MY.items=[];
+  zapi('mine')
+    .then(j=>{MY.state='ready';MY.err='';MY.items=(j&&j.listings)||[];go()})
+    .catch(e=>{MY.state='err';MY.err=String((e&&e.message)||e);go()});
+}
+
+function stChip(s){
+  const m={active:[t('st_active'),''],sold:[t('st_sold'),'sold'],hidden:[t('st_hidden'),'hid'],removed:[t('st_removed'),'hid']};
+  const x=m[s]||[s||'—',''];
+  return '<span class="stchip '+x[1]+'">'+esc(x[0])+'</span>';
+}
+function mdate(s){
+  const ms=Date.parse(s||'');
+  if(!ms)return '';
+  return clk((Date.now()-ms)/86400000);
+}
+function mrow(it){
+  const own=(it.images&&it.images[0])?imgUrl(it.images[0]):'';
+  return '<div class="mrow">'+
+    '<div class="th">'+(own?'<img src="'+own+'" alt="">':ic('camera'))+'</div>'+
+    '<div class="bd"><b>'+esc(it.title||'—')+'</b>'+
+      '<div class="mm">'+(it.kind==='adoption'?esc(t('adopt_badge')):pz(it.price_pi))+
+        '<span>·</span><span>'+esc(it.city||'')+'</span><span>·</span><span>'+esc(mdate(it.created_at))+'</span></div>'+
+      '<div class="mm">'+stChip(it.status)+'</div>'+
+      '<div class="acts">'+
+        '<button data-edit="'+esc(it.id)+'">'+ic('sliders','i xs')+esc(t('act_edit'))+'</button>'+
+        (it.status==='active'?'<button data-sold="'+esc(it.id)+'">'+ic('check','i xs')+esc(t('act_sold'))+'</button>':'')+
+        (it.status==='removed'?'':'<button class="dg" data-del="'+esc(it.id)+'">'+ic('x','i xs')+esc(t('act_del'))+'</button>')+
+      '</div></div></div>';
+}
+
+function screenMy(){
+  let h=phead('#/me',t('my_t'));
+  if(!CFG.SIGNED_IN){
+    h+='<div class="wrap" style="padding-top:14px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:16px">'+
+      ic('lock')+'<b style="font-size:14px">'+esc(t('gate_t'))+'</b><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">'+esc(t('gate_b'))+'</div>'+
+      '<button class="btn w g" data-pi-login>'+ic('lock')+esc(t('pi_login'))+'</button></div></div>';
+    return [h,'v'];
+  }
+  if(MY.state==='idle'||MY.state==='loading'){
+    h+='<div class="wrap" style="padding-top:30px;text-align:center;color:var(--mut);font-size:13px">'+esc(t('my_loading'))+'</div>';
+    mineLoad();return [h,'v'];
+  }
+  if(MY.state==='err'){
+    h+=emptyState('info',t('mine_err'),'','<button class="btn g" data-mine-retry>'+esc(t('retry'))+'</button>');
+    return [h,'v'];
+  }
+  if(!MY.items.length){
+    h+=emptyState('paw',t('my_empty'),t('my_empty_s'),
+      '<button class="btn g" data-go="#/sell">'+ic('plus')+esc(t('banner_btn'))+'</button>');
+    return [h,'v'];
+  }
+  h+='<div class="wrap" style="padding-top:10px">'+MY.items.map(mrow).join('')+'</div><div class="gap"></div>';
+  return [h,'v'];
+}
+
+function screenDel(id){
+  const it=(MY.items||[]).find(x=>x.id===id);
+  let h=phead('#/my',t('del_t'));
+  if(!it){
+    h+=emptyState('info',t('gone_t'),'', '<button class="btn g" data-go="#/my">'+esc(t('back'))+'</button>');
+    return [h,'v'];
+  }
+  const own=(it.images&&it.images[0])?imgUrl(it.images[0]):'';
+  h+='<div class="wrap" style="padding-top:10px">'+
+    '<div class="review" style="margin-top:0"><div class="ph'+(own?'':' empty')+'">'+
+      (own?'<img src="'+own+'" alt="">':'<span>'+ic('camera')+'</span><span>'+esc(t('rev_no_photo'))+'</span>')+
+    '</div><div class="bd"><b>'+esc(it.title||'—')+'</b>'+
+      '<div class="kv"><span>'+esc(t('f_price'))+'</span><b>'+(it.kind==='adoption'?esc(t('adopt_badge')):pz(it.price_pi))+'</b></div>'+
+      '<div class="kv"><span>'+esc(t('sp_city'))+'</span><b>'+esc(it.city||'')+'</b></div>'+
+      '<div class="kv"><span>'+esc(t('rev_kind'))+'</span><b>'+stChip(it.status)+'</b></div>'+
+    '</div></div>'+
+    '<div class="reqnote">'+ic('info')+'<div><b>'+esc(t('del_h'))+'</b>'+esc(t('del_b'))+'</div></div>'+
+    '<div style="display:flex;gap:10px;padding-top:18px">'+
+      '<button class="btn o" data-go="#/my" style="flex:none">'+esc(t('back'))+'</button>'+
+      '<button class="btn" data-del-yes="'+esc(it.id)+'" style="flex:1">'+ic('x')+esc(t('del_yes'))+'</button>'+
+    '</div></div><div class="gap"></div>';
+  return [h,'v'];
+}
+
+function editSnapshot(it){
+  const isSale=(it.kind!=='adoption');
+  return {
+    p_title:String(it.title||''),
+    p_kind:isSale?'sale':'adoption',
+    p_animal_type:String(it.animal_type||'other'),
+    p_breed:String(it.breed||''),
+    p_city:String(it.city||''),
+    p_price:String(Number(it.price_pi)||0),
+    p_age_months:String(Number(it.age_months)||0),
+    p_gender:String(it.gender||'male'),
+    p_vaccinated:it.vaccinated?'1':'0',
+    p_description:String(it.description||'')
+  };
+}
+
+function startEdit(id){
+  const it=(MY.items||[]).find(x=>x.id===id);
+  if(!it){toast(t('gone_t'));return}
+  EDITID=id;EDITORIG=editSnapshot(it);
+  DRAFT={
+    type:REV_TYPE[it.animal_type]||'other',
+    kind:(it.kind==='adoption')?'adopt':'sale',
+    title:it.title||'',breed:it.breed||'',
+    ageM:String(it.age_months||''),
+    sex:(it.gender==='female')?'female':'male',
+    vax:it.vaccinated?1:0,
+    price:(it.kind==='adoption')?'':String(Number(it.price_pi)||''),
+    city:it.city||CITY,desc:it.description||''
+  };
+  STEP=2;TRIED=0;draftSave();location.hash='#/sell';go();
+}
+
+function doSold(id){
+  zapi('update',{p_id:id,p_status:'sold'})
+    .then(()=>{toast(t('sold_ok'));mineLoad(true)})
+    .catch(e=>{toast(String((e&&(e.hint||e.message))||e));mineLoad(true)});
+}
+function doRemove(id){
+  zapi('remove',{p_id:id})
+    .then(()=>{toast(t('del_ok'));mineLoad(true);location.hash='#/my'})
+    .catch(e=>{toast(String((e&&(e.hint||e.message))||e));mineLoad(true);location.hash='#/my'});
+}
+</script>
+<script>
+/* ============================================================
    SHEETS
    ============================================================ */
 let SHEET='',SSTEP='';
@@ -1448,7 +1628,7 @@ const ROUTES={
   '/':screenHome,'/browse':screenBrowse,'/adopt':screenAdopt,'/saved':screenSaved,
   '/my':screenMy,'/notifs':screenNotifs,'/me':screenMe,'/settings':screenSettings,
   '/about':screenAbout,'/terms':()=>screenLegal('terms'),'/privacy':()=>screenLegal('privacy'),
-  '/sell':screenSell,'/pet/':screenPet,'/seller/':screenSeller
+  '/sell':screenSell,'/pet/':screenPet,'/seller/':screenSeller,'/del/':screenDel
 };
 function navHTML(active){
   const items=[['#/','home',t('nav_home'),'h'],['#/browse','compass',t('nav_browse'),'b'],
@@ -1524,6 +1704,12 @@ document.addEventListener('click',e=>{
   }
   if(tgt.closest('[data-stepback]')){STEP=Math.max(1,STEP-1);go();return}
   if(tgt.closest('[data-publish]')){readStep2();publish();return}
+  const edb=tgt.closest('[data-edit]');if(edb){startEdit(edb.getAttribute('data-edit'));return}
+  const dlb=tgt.closest('[data-del]');if(dlb){location.hash='#/del/'+dlb.getAttribute('data-del');return}
+  const sdb=tgt.closest('[data-sold]');if(sdb){doSold(sdb.getAttribute('data-sold'));return}
+  const dyb=tgt.closest('[data-del-yes]');if(dyb){doRemove(dyb.getAttribute('data-del-yes'));return}
+  if(tgt.closest('[data-mine-retry]')){mineLoad(true);return}
+  if(tgt.closest('[data-cancel-edit]')){EDITID=null;EDITORIG=null;STEP=1;TRIED=0;location.hash='#/my';go();return}
   const pi=tgt.closest('[data-pi-login]');
   if(pi){piLogin();return}
   const ct=tgt.closest('[data-contact]');
@@ -1627,46 +1813,56 @@ const AT={dogs:'dog',cats:'cat',pigeons:'bird',birds:'bird',rabbits:'rabbit',fis
 function publish(){
   const title=(DRAFT.title||'').trim();
   if(!title){TRIED=1;STEP=2;draftSave();go();toast(t('req'));return}
+  const isSale=(DRAFT.kind!=='adopt');
   const priceTxt=String(DRAFT.price==null?'':DRAFT.price).trim();
-  if(DRAFT.kind!=='adopt'&&priceTxt===''){TRIED=1;STEP=3;draftSave();go();toast(t('req_price'));return}
+  if(isSale&&priceTxt===''){TRIED=1;STEP=3;draftSave();go();toast(t('req_price'));return}
+  if(isSale&&!(Number(priceTxt)>0)){TRIED=1;STEP=3;draftSave();go();toast(t('price_zero'));return}
   draftSave();
   if(!CFG.SIGNED_IN){openSheet('needpi');return}
   const tok=String((CFG.USER&&CFG.USER.token)||'');
   if(!tok){piLogin().then(ok=>{if(ok)publish()});return}
-  const body={
-    p_token:tok,
+  const now={
     p_title:title,
-    p_kind:DRAFT.kind==='adopt'?'adoption':'sale',
+    p_kind:isSale?'sale':'adoption',
     p_animal_type:AT[DRAFT.type]||'other',
-    p_breed:DRAFT.breed||'',
+    p_breed:(DRAFT.breed||'').trim(),
     p_city:CITY,
-    p_country:'EG',
-    p_price:DRAFT.kind==='adopt'?0:Math.max(0,Number(DRAFT.price)||0),
-    p_age_months:Number(DRAFT.ageM)||0,
-    p_gender:DRAFT.sex==='female'?'female':'male',
-    p_vaccinated:!!DRAFT.vax,
+    p_price:String(isSale?(Math.max(0,Number(DRAFT.price)||0)):0),
+    p_age_months:String(Number(DRAFT.ageM)||0),
+    p_gender:(DRAFT.sex==='female'?'female':'male'),
+    p_vaccinated:(DRAFT.vax?'1':'0'),
     p_description:(DRAFT.desc||'').slice(0,1200)
   };
-  toast(t('publishing'));
-  fetch(CFG.URL+'/functions/v1/zoo-post-listing',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.KEY,Authorization:'Bearer '+CFG.KEY},body:JSON.stringify(body)})
-    .then(r=>r.text().then(tx=>{
-      if(r.ok)return true;
-      let m='';try{const j=JSON.parse(tx);m=j.message||j.hint||j.details||''}catch(e){m=tx.slice(0,180)}
-      throw new Error(m||('HTTP '+r.status));
-    }))
+  const editing=EDITID;
+  let fields=now;
+  if(editing){
+    const o=EDITORIG||{};
+    fields={};
+    Object.keys(now).forEach(function(k){if(String(now[k])!==String(o[k]))fields[k]=now[k]});
+    if(!Object.keys(fields).length){toast(L('مفيش حاجة اتغيرت','Nothing changed yet'));return}
+    fields.p_id=editing;
+  }
+  toast(editing?t('saving'):t('publishing'));
+  zapi(editing?'update':'create',fields)
     .then(()=>{
       DRAFT=Object.assign({},DRAFT0,{city:CITY});STEP=1;TRIED=0;
       try{LS.removeItem('zoox.draft')}catch(e){}
-      toast(t('pub_ok'));
+      if(editing){EDITID=null;EDITORIG=null;toast(t('save_ok'));mineLoad(true);location.hash='#/my';return}
+      toast(t('pub_ok'));mineLoad(true);
       return loadAll().then(()=>{location.hash='#/browse'});
     })
     .catch(e=>{
       const m=String((e&&e.message)||e);
-      window.Z_PUBERR=m;
+      window.Z_PUBERR=m+(e&&e.hint?' · '+e.hint:'');
       if(/PI_TOKEN_INVALID|PI_TOKEN_REQUIRED|PI_VERIFY/i.test(m)){
         try{LS.removeItem(ZSESS)}catch(_){}
         zSetUser(null);openSheet('needpi');return;
       }
+      if(/NOT_FOUND|LISTING_REQUIRED/i.test(m)){
+        toast(L('الإعلان مش في حسابك. حدّث إعلاناتي وجرب تاني.','That listing is not in your account. Refresh My listings and try again.'));
+        mineLoad(true);location.hash='#/my';return;
+      }
+      if(/BAD_FIELD/i.test(m)&&e.hint){toast(e.hint);return}
       openSheet('pubfail');
     });
 }
