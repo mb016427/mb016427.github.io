@@ -284,6 +284,25 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.2px}
 .phead{display:flex;align-items:center;gap:12px;padding:14px 20px 8px;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);z-index:20}
 .phead b{font-size:16px;font-weight:700;flex:1;text-align:center}
 .phead .ph{width:42px;flex:none}
+
+/* ---------- messages ---------- */
+.ubadge{position:absolute;top:5px;inset-inline-end:5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;border:2px solid var(--card)}
+.thr{display:flex;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);align-items:flex-start}
+.thr:active{background:var(--card2)}
+.thr .av{width:44px;height:44px;border-radius:15px;background:var(--mint);color:var(--brand2);display:grid;place-items:center;font-weight:800;flex:none;font-size:16px}
+.thr .bd{flex:1;min-width:0;display:block}
+.thr .bd b{display:block;font-size:14px}
+.thr .bd .lt{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.thr .bd .lm{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thr .un{background:var(--accent);color:#fff;font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px;flex:none}
+.chatwrap{display:flex;flex-direction:column;min-height:100%}.chatwrap .bubbles{flex:1}
+.bubbles{padding:14px 16px 8px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:78%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.7;background:var(--card);border:1px solid var(--line);align-self:flex-start;box-shadow:var(--sh1);word-break:break-word}
+.bub.me{align-self:flex-end;background:var(--brand);color:#fff;border-color:transparent}
+.bub .tm{display:block;font-size:9.5px;opacity:.6;margin-top:4px}
+.composer{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 16px calc(10px + var(--safe));background:var(--bg);border-top:1px solid var(--line);align-items:flex-end}
+.composer textarea{flex:1;min-height:44px;max-height:110px;resize:none;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:11px 13px;font:inherit;font-size:13.5px;line-height:1.5}
+.composer .snd{width:46px;height:46px;border-radius:14px;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
 </style>
 
 <style>
@@ -679,7 +698,7 @@ ar:{
   del_yes:'احذفه',del_ok:'اتشال من البحث',sold_ok:'اتعلّم إنه اتباع',
   edit_t:'تعديل الإعلان',save:'احفظ التعديلات',save_ok:'التعديلات اتحفظت',saving:'بنحفظ…',
   price_zero:'السعر لازم يكون أكبر من صفر. لو بتبنّي، اختار تبنّي.',mine_err:'مش قادرين نجيب إعلاناتك دلوقتي.',my_loading:'بنجهز إعلاناتك…',
-  gone_t:'الإعلان مش موجود',acc_t:'بيانات الحساب',acc_name_note:'ده الاسم اللي بيظهر على كل إعلاناتك. غيّره وهيتغير عند الناس على طول.',acc_name:'الاسم اللي بيظهر للناس',acc_name_h:'مثال: محمد صلاح',acc_city:'المدينة',acc_country:'البلد',acc_bio:'نبذة قصيرة',acc_bio_h:'اكتب سطر عنك، الناس بتحب تعرف مين اللي بيبيع.',acc_save:'احفظ',acc_saved:'اتحفظ',acc_fail:'مش قادرين نحفظ دلوقتي. جرّب تاني.',acc_loading:'بنجهز بياناتك…',acc_none:'لسه مفيش بيانات. اكتب اسمك واحفظ.',acc_req:'الاسم مطلوب',acc_long:'الاسم أطول من ٤٠ حرف',acc_same:'مفيش حاجة اتغيرت',acc_bio_note:'النبذة اختيارية.',preview_strip_b:'في إعلانات تجريبية للعرض',preview_strip_s:'اللي عليها «صورة توضيحية» مش إعلانات حقيقية.',preview_strip_btn:'شيلها',illus_short:'صورة توضيحية',share_cta:'شارك الإعلان',wa_cta:'واتساب',f_phone:'رقم واتساب',f_phone_opt:'اختياري',f_phone_h:'01xxxxxxxxx',f_phone_note:'لو كتبته، المشتري يفتح واتساب من الإعلان برسالة فيها اسم الإعلان. أرقام بس من ٨ لـ ١٥، وممكن يبدأ بـ +. سيبه فاضي لو مش عايز.',country_l:'البلد',posted_l:'تاريخ النشر',views_l:'المشاهدات',working:'بنشغّل…',gone_toast:'الإعلان ده مش موجود في حسابك. حدّثنا القائمة.',
+  gone_t:'الإعلان مش موجود',acc_t:'بيانات الحساب',acc_name_note:'ده الاسم اللي بيظهر على كل إعلاناتك. غيّره وهيتغير عند الناس على طول.',acc_name:'الاسم اللي بيظهر للناس',acc_name_h:'مثال: محمد صلاح',acc_city:'المدينة',acc_country:'البلد',acc_bio:'نبذة قصيرة',acc_bio_h:'اكتب سطر عنك، الناس بتحب تعرف مين اللي بيبيع.',acc_save:'احفظ',acc_saved:'اتحفظ',acc_fail:'مش قادرين نحفظ دلوقتي. جرّب تاني.',acc_loading:'بنجهز بياناتك…',acc_none:'لسه مفيش بيانات. اكتب اسمك واحفظ.',acc_req:'الاسم مطلوب',acc_long:'الاسم أطول من ٤٠ حرف',acc_same:'مفيش حاجة اتغيرت',acc_bio_note:'النبذة اختيارية.',preview_strip_b:'في إعلانات تجريبية للعرض',preview_strip_s:'اللي عليها «صورة توضيحية» مش إعلانات حقيقية.',preview_strip_btn:'شيلها',illus_short:'صورة توضيحية',share_cta:'شارك الإعلان',wa_cta:'واتساب',msgs_t:'الرسايل',chat_t:'محادثة',msgs_empty:'مفيش رسايل لسه',msgs_empty_s:'لما تكلم بائع على إعلان، المحادثة هتظهر هنا.',msg_load_fail:'مش قادرين نجيب الرسايل دلوقتي',msg_fail:'الرسالة مابعتتش. جرّب تاني.',msg_self:'ده إعلانك انت، مش هتقدر تكلم نفسك.',msg_rate:'بعته رسايل كتير. استنى شوية وجرّب تاني.',msg_gone:'الإعلان ده مش متاح للمراسلة دلوقتي.',chat_ph:'اكتب رسالة…',chat_send:'ابعت',chat_cta:'كلّم البائع',chat_start:'ابعت أول رسالة للبائع.',msg_more:'شوف الأقدم',f_phone:'رقم واتساب',f_phone_opt:'اختياري',f_phone_h:'01xxxxxxxxx',f_phone_note:'لو كتبته، المشتري يفتح واتساب من الإعلان برسالة فيها اسم الإعلان. أرقام بس من ٨ لـ ١٥، وممكن يبدأ بـ +. سيبه فاضي لو مش عايز.',country_l:'البلد',posted_l:'تاريخ النشر',views_l:'المشاهدات',working:'بنشغّل…',gone_toast:'الإعلان ده مش موجود في حسابك. حدّثنا القائمة.',
   f_kind:'الإعلان ده بيع ولا تبنّي؟',
   review_t:'راجع إعلانك',publish:'انشر الإعلان',back:'رجوع',next:'التالي',
   req:'اكتب عنوان للإعلان الأول',req_price:'اكتب سعر أو اختار تبنّي',
@@ -775,7 +794,7 @@ en:{
   del_yes:'Delete it',del_ok:'Removed from search',sold_ok:'Marked as sold',
   edit_t:'Edit listing',save:'Save changes',save_ok:'Changes saved',saving:'Saving…',
   price_zero:'A sale needs a price above zero. If it is free, choose adoption.',mine_err:'We could not load your listings.',my_loading:'Loading your listings…',
-  gone_t:'That listing is gone',acc_t:'Account details',acc_name_note:'This is the name on every one of your listings. Change it and buyers see the new one right away.',acc_name:'The name people see',acc_name_h:'e.g. Mohamed Salah',acc_city:'City',acc_country:'Country',acc_bio:'Short bio',acc_bio_h:'One line about you. Buyers like knowing who they are dealing with.',acc_save:'Save',acc_saved:'Saved',acc_fail:'We could not save that. Try again.',acc_loading:'Loading your details…',acc_none:'No details yet. Write your name and save.',acc_req:'A name is required',acc_long:'That name is over 40 characters',acc_same:'Nothing changed yet',acc_bio_note:'The bio is optional.',preview_strip_b:'Sample listings are showing',preview_strip_s:'Anything marked illustrative is not a real listing.',preview_strip_btn:'Hide them',illus_short:'Illustrative',share_cta:'Share listing',wa_cta:'WhatsApp',f_phone:'WhatsApp number',f_phone_opt:'optional',f_phone_h:'01xxxxxxxxx',f_phone_note:'If you add it, buyers open WhatsApp from the listing with a message naming it. Digits only, 8 to 15, an optional + at the start. Leave it empty if you would rather not.',country_l:'Country',posted_l:'Posted',views_l:'Views',working:'Working…',gone_toast:'That listing is no longer in your account. We refreshed the list.',
+  gone_t:'That listing is gone',acc_t:'Account details',acc_name_note:'This is the name on every one of your listings. Change it and buyers see the new one right away.',acc_name:'The name people see',acc_name_h:'e.g. Mohamed Salah',acc_city:'City',acc_country:'Country',acc_bio:'Short bio',acc_bio_h:'One line about you. Buyers like knowing who they are dealing with.',acc_save:'Save',acc_saved:'Saved',acc_fail:'We could not save that. Try again.',acc_loading:'Loading your details…',acc_none:'No details yet. Write your name and save.',acc_req:'A name is required',acc_long:'That name is over 40 characters',acc_same:'Nothing changed yet',acc_bio_note:'The bio is optional.',preview_strip_b:'Sample listings are showing',preview_strip_s:'Anything marked illustrative is not a real listing.',preview_strip_btn:'Hide them',illus_short:'Illustrative',share_cta:'Share listing',wa_cta:'WhatsApp',msgs_t:'Messages',chat_t:'Conversation',msgs_empty:'No messages yet',msgs_empty_s:'When you message a seller about a listing, the conversation shows up here.',msg_load_fail:'We could not load your messages',msg_fail:'That message did not send. Try again.',msg_self:'This is your own listing, so you cannot message yourself.',msg_rate:'That is a lot of messages. Wait a bit and try again.',msg_gone:'That listing is not open for messages right now.',chat_ph:'Write a message…',chat_send:'Send',chat_cta:'Message the seller',chat_start:'Send the first message to the seller.',msg_more:'Show older',f_phone:'WhatsApp number',f_phone_opt:'optional',f_phone_h:'01xxxxxxxxx',f_phone_note:'If you add it, buyers open WhatsApp from the listing with a message naming it. Digits only, 8 to 15, an optional + at the start. Leave it empty if you would rather not.',country_l:'Country',posted_l:'Posted',views_l:'Views',working:'Working…',gone_toast:'That listing is no longer in your account. We refreshed the list.',
   f_kind:'Is this a sale or an adoption?',
   review_t:'Check your listing',publish:'Publish listing',back:'Back',next:'Next',
   req:'Add a title first',req_price:'Set a price or choose adoption',
@@ -1146,6 +1165,7 @@ function hd(){
   return '<div class="top" id="topbar"><div class="toprow">'+
     '<div>'+wmHTML()+'<span class="wm-sub">'+esc(t('app_tagline'))+'</span></div>'+
     '<div class="sp"></div>'+
+    '<button class="iconbtn" data-go="#/msgs" aria-label="'+esc(t('msgs_t'))+'">'+ic('chat')+'<span class="ubadge" data-unread style="display:none"></span></button>'+
     '<button class="iconbtn" data-go="#/browse" aria-label="search">'+ic('search')+'</button>'+
     '<button class="iconbtn" data-go="#/notifs" aria-label="notifications">'+ic('bell')+'<span class="dot"></span></button>'+
   '</div></div>';
@@ -1328,6 +1348,7 @@ function screenPet(id){
        '<button class="more" data-go="#/seller/'+p.seller.id+'">'+esc(L('الكل','All'))+ic('back','flip i xs')+'</button></div>';
     h+='<div class="rail" style="margin:12px -20px 0;padding:0 20px">'+others.map(x=>card(x)).join('')+'</div>';
   }
+  if(p.real)h+='<div style="padding:20px 0 0"><button class="btn w g" data-msg="'+esc(p.dbid)+'|'+esc(p.seller.id)+'">'+ic('chat')+esc(t('chat_cta'))+'</button></div>';
   h+='<div class="safety"><b>'+ic('shield')+esc(t('safe_t'))+'</b><ul>'+
      '<li>'+ic('check')+esc(t('safe_1'))+'</li>'+
      '<li>'+ic('check')+esc(t('safe_2'))+'</li>'+
@@ -1853,6 +1874,178 @@ function doRemove(id){
 </script>
 <script>
 /* ============================================================
+   MESSAGES — inbox + conversation (function v15 contract)
+   msg-send | msg-threads | msg-list | msg-unread
+   ============================================================ */
+let MSG={threads:'idle',items:[],err:'',conv:null,loading:false};
+
+function msgErr(e){
+  const m=String((e&&e.message)||e);
+  if(/SELF_MESSAGE/.test(m))return t('msg_self');
+  if(/TOO_MANY_MESSAGES/.test(m))return t('msg_rate');
+  if(/LISTING_NOT_FOUND|LISTING_NOT_ACTIVE|LISTING_REQUIRED/.test(m))return t('msg_gone');
+  if(/NOT_FOUND/.test(m))return L('لسه مفيش بيانات حساب. افتح حسابك وجرب تاني.','No profile yet. Open your account and try again.');
+  if(/BAD_FIELD/.test(m))return L('الرسالة فاضية أو طويلة أوي.','That message is empty or too long.');
+  return t('msg_fail');
+}
+
+function msgLoadThreads(force){
+  if(!CFG.SIGNED_IN){MSG.threads='gate';MSG.items=[];return}
+  if(MSG.threads==='loading')return;
+  MSG.threads='loading';MSG.err='';
+  zapi('msg-threads').then(function(j){
+    MSG.threads='ready';
+    MSG.items=(j&&j.threads)||[];
+    go();
+  }).catch(function(e){
+    MSG.threads='err';MSG.err=msgErr(e);go();
+  });
+}
+
+function screenMsgs(){
+  let h=phead('#/me',t('msgs_t'));
+  if(!CFG.SIGNED_IN){
+    h+='<div class="wrap" style="padding-top:14px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:16px">'+
+      ic('lock')+'<b style="font-size:14px">'+esc(t('gate_t'))+'</b><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">'+esc(t('gate_b'))+'</div>'+
+      '<button class="btn w g" data-pi-login>'+ic('lock')+esc(t('pi_login'))+'</button></div></div><div class="gap"></div>';
+    return [h,'m'];
+  }
+  if(MSG.threads==='idle'||MSG.threads==='err')msgLoadThreads();
+  if(MSG.threads==='loading'&&!MSG.items.length){
+    h+='<div style="padding:18px 20px 0">'+[0,1,2].map(function(){return '<div class="sk" style="margin-bottom:12px"><div style="height:74px"></div></div>'}).join('')+'</div>';
+  }else if(MSG.threads==='err'){
+    h+='<div class="wrap" style="padding-top:14px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:16px">'+ic('info')+
+      '<b style="font-size:14px">'+esc(t('msg_load_fail'))+'</b><div style="font-size:12.5px;color:var(--ink2)">'+esc(MSG.err)+'</div>'+
+      '<button class="btn o sm" data-msg-reload>'+esc(t('retry'))+'</button></div></div>';
+  }else if(!MSG.items.length){
+    h+=emptyState('chat',t('msgs_empty'),t('msgs_empty_s'),'<button class="btn g" data-go="#/browse">'+esc(t('go_browse'))+'</button>');
+  }else{
+    h+='<div style="padding-top:6px">'+MSG.items.map(function(x){
+      const id=String(x.listing_id||''), oth=String(x.other_id||'');
+      const un=Number(x.unread)||0;
+      return '<div class="thr" data-open-chat="'+esc(id)+'|'+esc(oth)+'">'+
+        '<span class="av">'+esc(String(x.other_name||'Z').slice(0,1))+'</span>'+
+        '<span class="bd"><b>'+esc(x.other_name||'—')+'</b>'+
+        '<span class="lt">'+esc(x.listing_title||'')+'</span>'+
+        '<span class="lm">'+(x.last_from_me?'<span style="color:var(--mut)">'+esc(L('إنت: ','You: '))+'</span>':'')+esc(x.last_message||'')+'</span></span>'+
+        (un?'<span class="un">'+(un>9?'9+':un)+'</span>':'')+
+        '</div>';
+    }).join('')+'</div>';
+  }
+  h+='<div class="gap"></div>';
+  return [h,'m'];
+}
+
+function chatKey(l,o){return String(l)+'|'+String(o)}
+
+function msgLoadConv(listingId,otherId,before){
+  const k=chatKey(listingId,otherId);
+  if(!MSG.conv||MSG.conv.key!==k){MSG.conv={key:k,listing:listingId,other:otherId,messages:[],has_more:false,next_before:null,state:'idle',err:''}}
+  if(MSG.conv.state==='loading')return;
+  MSG.conv.state='loading';
+  zapi('msg-list',{p_listing_id:listingId,p_other_id:otherId,p_limit:30,p_before:before||''})
+    .then(function(j){
+      const c=MSG.conv;
+      const got=(j&&j.messages)||[];
+      c.messages=before?got.concat(c.messages):got;
+      c.has_more=!!(j&&j.has_more);
+      c.next_before=(j&&j.next_before)||null;
+      c.state='ready';
+      setUnread(0);pollUnread();
+      go();
+    })
+    .catch(function(e){
+      MSG.conv.state='err';MSG.conv.err=msgErr(e);go();
+    });
+}
+
+function screenChat(path){
+  const parts=String(path||'').split('/');
+  const listingId=parts[0]||'', otherId=parts[1]||'';
+  if(!CFG.SIGNED_IN){
+    let h=phead('#/msgs',t('msgs_t'));
+    h+='<div class="wrap" style="padding-top:14px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:16px">'+ic('lock')+
+      '<b style="font-size:14px">'+esc(t('gate_t'))+'</b><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">'+esc(t('gate_b'))+'</div>'+
+      '<button class="btn w g" data-pi-login>'+ic('lock')+esc(t('pi_login'))+'</button></div></div><div class="gap"></div>';
+    return [h,''];
+  }
+  if(!MSG.conv||MSG.conv.key!==chatKey(listingId,otherId)||MSG.conv.state==='idle')msgLoadConv(listingId,otherId);
+  const c=MSG.conv||{state:'loading',messages:[]};
+  const thr=(MSG.items||[]).filter(function(x){return String(x.listing_id)===String(listingId)&&String(x.other_id)===String(otherId)})[0]||{};
+  let h=phead('#/msgs',thr.other_name||t('chat_t'));
+  if(thr.listing_title)h+='<div class="wrap" style="padding:0 20px 8px;margin-top:-6px"><div class="loc">'+ic('paw','i xs')+esc(thr.listing_title)+'</div></div>';
+  h+='<div class="chatwrap">';
+  if(c.state==='err'){
+    h+='<div class="wrap" style="padding-top:14px"><div class="note" style="flex-direction:column;align-items:flex-start;gap:10px;padding:16px">'+ic('info')+
+      '<b style="font-size:14px">'+esc(t('msg_load_fail'))+'</b><div style="font-size:12.5px;color:var(--ink2)">'+esc(c.err)+'</div>'+
+      '<button class="btn o sm" data-msg-reload>'+esc(t('retry'))+'</button></div></div>';
+  }else if(c.state==='loading'&&!c.messages.length){
+    h+='<div class="bubbles">'+[0,1,2].map(function(){return '<div class="bub" style="width:60%;height:38px;opacity:.5"></div>'}).join('')+'</div>';
+  }else{
+    h+='<div class="bubbles">'+
+      (c.has_more?'<button class="btn o sm" data-msg-more style="align-self:center;margin-bottom:6px">'+esc(t('msg_more'))+'</button>':'')+
+      (c.messages.length?c.messages.map(function(m){
+        const mine=!!m.mine;
+        return '<div class="bub'+(mine?' me':'')+'">'+esc(m.body||'')+'<span class="tm">'+esc(clk2(m.created_at))+'</span></div>';
+      }).join(''):'<div class="hint" style="text-align:center;padding:26px 0">'+esc(t('chat_start'))+'</div>')+
+      '</div>';
+  }
+  h+='<div class="composer"><textarea id="msg-in" placeholder="'+esc(t('chat_ph'))+'" maxlength="1000"></textarea>'+
+     '<button class="snd" data-msg-send aria-label="'+esc(t('chat_send'))+'">'+ic('send')+'</button></div></div>';
+  return [h,''];
+}
+
+function msgSendNow(){
+  const el=document.getElementById('msg-in');
+  if(!el||!MSG.conv)return;
+  const body=String(el.value||'').trim();
+  if(!body)return;
+  if(body.length>1000){toast(L('الرسالة طويلة أوي','That message is too long'));return}
+  const c=MSG.conv;
+  if(c.sending)return;
+  c.sending=true;
+  el.value='';
+  zapi('msg-send',{p_listing_id:c.listing,p_body:body})
+    .then(function(j){
+      c.sending=false;
+      const m=(j&&j.message)||{body:body,created_at:new Date().toISOString(),mine:true};
+      if(!m.mine)m.mine=true;
+      c.messages=c.messages.concat([m]);
+      go();
+      const sc=document.getElementById('screen');if(sc)sc.scrollTop=sc.scrollHeight;
+    })
+    .catch(function(e){
+      c.sending=false;
+      el.value=body;
+      toast(msgErr(e));
+    });
+}
+
+function p2(n){return ('0'+n).slice(-2)}
+function clk2(iso){
+  try{
+    const d=new Date(iso);if(isNaN(d.getTime()))return '';
+    const now=new Date();
+    const hm=p2(d.getHours())+':'+p2(d.getMinutes());
+    return d.toDateString()===now.toDateString()?hm:(p2(d.getDate())+'/'+p2(d.getMonth()+1)+' '+hm);
+  }catch(e){return ''}
+}
+function setUnread(n){
+  ST.unread=Number(n)||0;
+  const els=document.querySelectorAll('[data-unread]');
+  for(let i=0;i<els.length;i++){
+    const el=els[i];
+    if(ST.unread>0){el.textContent=ST.unread>99?'99+':String(ST.unread);el.style.display=''}
+    else{el.style.display='none'}
+  }
+}
+function pollUnread(){
+  if(!CFG.SIGNED_IN||document.hidden)return;
+  zapi('msg-unread').then(function(j){setUnread(Number(j&&j.unread)||0)}).catch(function(){});
+}
+</script>
+<script>
+/* ============================================================
    SHEETS
    ============================================================ */
 let SHEET='',SSTEP='';
@@ -1952,7 +2145,7 @@ const ROUTES={
   '/':screenHome,'/browse':screenBrowse,'/adopt':screenAdopt,'/saved':screenSaved,
   '/my':screenMy,'/notifs':screenNotifs,'/me':screenMe,'/settings':screenSettings,
   '/about':screenAbout,'/terms':()=>screenLegal('terms'),'/privacy':()=>screenLegal('privacy'),
-  '/sell':screenSell,'/pet/':screenPet,'/seller/':screenSeller,'/del/':screenDel,'/account':screenAccount
+  '/sell':screenSell,'/msgs':screenMsgs,'/chat/':screenChat,'/pet/':screenPet,'/seller/':screenSeller,'/del/':screenDel,'/account':screenAccount
 };
 function navHTML(active){
   const items=[['#/','home',t('nav_home'),'h'],['#/browse','compass',t('nav_browse'),'b'],
@@ -1989,6 +2182,7 @@ function go(){
   const names={'/':t('nav_home'),'/browse':t('browse_t'),'/sell':t('sell_t'),'/saved':t('saved_t'),'/me':t('me_t')};
   document.title='ZOOX · '+(names[path]||t('app_tagline'));
   bindTop();
+  try{setUnread(ST.unread||0)}catch(e){}
 }
 function bindTop(){
   const sc=$('#screen'),tb=document.getElementById('topbar');
@@ -2041,6 +2235,15 @@ document.addEventListener('click',e=>{
   }
   if(tgt.closest('[data-stepback]')){STEP=Math.max(1,STEP-1);go();return}
   if(tgt.closest('[data-publish]')){readStep2();publish();return}
+  const mOpen=tgt.closest('[data-open-chat]');
+  if(mOpen){const v=String(mOpen.getAttribute('data-open-chat')).split('|');location.hash='#/chat/'+v[0]+'/'+v[1];return}
+  const mBtn=tgt.closest('[data-msg]');
+  if(mBtn){if(!CFG.SIGNED_IN){openSheet('needpi');return}
+    const v=String(mBtn.getAttribute('data-msg')).split('|');
+    MSG.conv=null;location.hash='#/chat/'+v[0]+'/'+v[1];return}
+  if(tgt.closest('[data-msg-send]')){msgSendNow();return}
+  if(tgt.closest('[data-msg-more]')){if(MSG.conv&&MSG.conv.has_more){MSG.conv.state='ready';msgLoadConv(MSG.conv.listing,MSG.conv.other,MSG.conv.next_before)}return}
+  if(tgt.closest('[data-msg-reload]')){MSG.threads='idle';MSG.conv=null;go();return}
   const edb=tgt.closest('[data-edit]');if(edb){startEdit(edb.getAttribute('data-edit'));return}
   const dlb=tgt.closest('[data-del]');if(dlb){location.hash='#/del/'+dlb.getAttribute('data-del');return}
   const sdb=tgt.closest('[data-sold]');if(sdb){doSold(sdb.getAttribute('data-sold'));return}
@@ -2333,6 +2536,12 @@ try{
 try{draftLoad()}catch(e){}
 try{draftFromHash()}catch(e){}
 try{loadAll()}catch(e){}
+try{
+  setInterval(function(){try{pollUnread()}catch(e){}},45000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){try{pollUnread()}catch(e){}}});
+  addEventListener('focus',function(){try{pollUnread()}catch(e){}});
+  setTimeout(function(){try{pollUnread()}catch(e){}},1200);
+}catch(e){}
 try{go()}catch(e){ if(window.__zxFail)window.__zxFail('حصلت مشكلة والصفحة مفتوحتش. جرّب تحدّثها.',String((e&&(e.stack||e.message))||e)) }
 window.__zxBooted=true;
 const _ds=Q.get('sheet');
