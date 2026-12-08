@@ -609,7 +609,7 @@ ar:{
   new_badge:'جديد',adopt_badge:'تبنّي',boost_badge:'مميز',
   pi_only:'التطبيق ده شغال جوه Pi Browser.',
   ph_title:'صور الحيوان',ph_add:'ضيف صورة',ph_cover:'الغلاف',ph_max:'٦ صور كحد أقصى',
-  ph_note:'صورك بتفضل على جهازك دلوقتي. رفع الصور للسوق جاي في التحديث اللي بعده، فانشر عادي من غير صور لحد ما يوصل.',
+  ph_note:'صورك بتترفع مع الإعلان. لو حصلت مشكلة في الرفع، الإعلان هينشر من غير صور وهنقولك على طول.',
   ph_remove:'شيل الصورة',en_text:'النص ده كتبه البائع بالإنجليزي',
   back_home:'ارجع للرئيسية',go_browse:'اتفرج على السوق',
   home_trust_t:'ليه الناس بتثق في ZOOX',
@@ -705,7 +705,7 @@ en:{
   new_badge:'New',adopt_badge:'Adopt',boost_badge:'Featured',
   pi_only:'This app runs inside Pi Browser.',
   ph_title:'Photos of the animal',ph_add:'Add a photo',ph_cover:'Cover',ph_max:'Up to 6 photos',
-  ph_note:'Your photos stay on this device for now. Photo upload to the market is coming in the next update, so go ahead and publish without photos until it lands.',
+  ph_note:'Your photos upload with the listing. If an upload fails, the listing still publishes without them and we say so straight away.',
   ph_remove:'Remove photo',en_text:'Written in English by the seller',
   back_home:'Back home',go_browse:'Browse the market',
   home_trust_t:'Why people trust ZOOX',
@@ -1830,6 +1830,37 @@ function piLogin(){
    PUBLISH — same edge function, same body shape
    ============================================================ */
 const AT={dogs:'dog',cats:'cat',pigeons:'bird',birds:'bird',rabbits:'rabbit',fish:'other',other:'other'};
+function dataUrlBlob(u){return fetch(u).then(function(r){return r.blob()})}
+function randFolder(){
+  const a='abcdefghijklmnopqrstuvwxyz0123456789';let s='';
+  try{const b=new Uint8Array(10);crypto.getRandomValues(b);for(let i=0;i<b.length;i++)s+=a[b[i]%a.length]}
+  catch(e){for(let i=0;i<10;i++)s+=a[Math.floor(Math.random()*a.length)]}
+  return 'l/'+s;
+}
+/* uploads every captured photo, never rejects: a failed photo must not stop a publish */
+function uploadPhotos(list){
+  const out={paths:[],failed:0};
+  if(!list||!list.length)return Promise.resolve(out);
+  const folder=randFolder();
+  let chain=Promise.resolve();
+  list.forEach(function(src,i){
+    chain=chain.then(function(){
+      const name=folder+'/'+i+'.jpg';
+      return dataUrlBlob(src).then(function(blob){
+        return fetch(CFG.URL+'/storage/v1/object/'+CFG.BUCKET+'/'+name,{
+          method:'POST',
+          headers:{apikey:CFG.KEY,Authorization:'Bearer '+CFG.KEY,'Content-Type':'image/jpeg','x-upsert':'false','cache-control':'3600'},
+          body:blob
+        });
+      }).then(function(r){
+        if(!r.ok)throw new Error('upload '+r.status);
+        out.paths.push(name);
+      }).catch(function(){out.failed++;});
+    });
+  });
+  return chain.then(function(){return out});
+}
+
 function publish(){
   const title=(DRAFT.title||'').trim();
   if(!title){TRIED=1;STEP=2;draftSave();go();toast(t('req'));return}
@@ -1841,6 +1872,7 @@ function publish(){
   if(!CFG.SIGNED_IN){openSheet('needpi');return}
   const tok=String((CFG.USER&&CFG.USER.token)||'');
   if(!tok){piLogin().then(ok=>{if(ok)publish()});return}
+  if(BUSY==='publish')return;
   const now={
     p_title:title,
     p_kind:isSale?'sale':'adoption',
@@ -1859,33 +1891,51 @@ function publish(){
     const o=EDITORIG||{};
     fields={};
     Object.keys(now).forEach(function(k){if(String(now[k])!==String(o[k]))fields[k]=now[k]});
-    if(!Object.keys(fields).length){toast(L('مفيش حاجة اتغيرت','Nothing changed yet'));return}
+    if(!Object.keys(fields).length&&!(PHOTOS&&PHOTOS.length)){toast(L('مفيش حاجة اتغيرت','Nothing changed yet'));return}
     fields.p_id=editing;
   }
-  toast(editing?t('saving'):t('publishing'));
-  zapi(editing?'update':'create',fields)
-    .then(()=>{
-      DRAFT=Object.assign({},DRAFT0,{city:CITY});STEP=1;TRIED=0;
-      try{LS.removeItem('zoox.draft')}catch(e){}
-      if(editing){EDITID=null;EDITORIG=null;EDITNEEDPRICE=false;toast(t('save_ok'));mineLoad(true);location.hash='#/my';return}
-      toast(t('pub_ok'));mineLoad(true);
-      return loadAll().then(()=>{location.hash='#/browse'});
-    })
-    .catch(e=>{
-      const m=String((e&&e.message)||e);
-      window.Z_PUBERR=m+(e&&e.hint?' · '+e.hint:'');
-      if(/PI_TOKEN_INVALID|PI_TOKEN_REQUIRED|PI_VERIFY/i.test(m)){
-        try{LS.removeItem(ZSESS)}catch(_){}
-        zSetUser(null);openSheet('needpi');return;
-      }
-      if(/NOT_FOUND|LISTING_REQUIRED/i.test(m)){
-        toast(L('الإعلان مش في حسابك. حدّث إعلاناتي وجرب تاني.','That listing is not in your account. Refresh My listings and try again.'));
-        mineLoad(true);location.hash='#/my';return;
-      }
-      if(/PRICE_REQUIRED/i.test(m)){TRIED=1;STEP=3;draftSave();go();toast(t('price_zero'));return}
-      if(/BAD_FIELD/i.test(m)&&e.hint){toast(e.hint);return}
-      openSheet('pubfail');
-    });
+  const photoSet=(PHOTOS||[]).slice(0,6);
+  BUSY='publish';
+  if(photoSet.length)toast(L('بنرفع الصور…','Uploading photos…'));
+  uploadPhotos(photoSet).then(function(up){
+    if(up.paths.length)fields.p_images=up.paths;
+    if(up.failed){
+      window.Z_PHOWARN=(photoSet.length-up.failed)+'/'+photoSet.length;
+    }
+    const sending=Object.keys(fields).filter(function(k){return k!=='p_id'}).length>0;
+    if(!sending){BUSY=null;toast(L('مفيش حاجة اتغيرت','Nothing changed yet'));return}
+    if(!photoSet.length||up.paths.length)toast(editing?t('saving'):t('publishing'));
+    return zapi(editing?'update':'create',fields)
+      .then(function(){
+        BUSY=null;
+        DRAFT=Object.assign({},DRAFT0,{city:CITY});STEP=1;TRIED=0;
+        PHOTOS=[];photosSave();
+        try{LS.removeItem('zoox.draft')}catch(e){}
+        if(up.failed&&up.paths.length)toast(L('اتنشر، بس '+up.failed+' صور مش اترفعت','Published, but '+up.failed+' photos did not upload'));
+        else if(up.failed&&!up.paths.length)toast(L('اتنشر من غير صور — رفع الصور فشل دلوقتي','Published without photos: the upload failed'));
+        else if(editing)toast(t('save_ok'));
+        else toast(t('pub_ok'));
+        if(editing){EDITID=null;EDITORIG=null;EDITNEEDPRICE=false;mineLoad(true);location.hash='#/my';return}
+        mineLoad(true);
+        return loadAll().then(function(){location.hash='#/browse'});
+      })
+      .catch(function(e){
+        BUSY=null;
+        const m=String((e&&e.message)||e);
+        window.Z_PUBERR=m+(e&&e.hint?' · '+e.hint:'');
+        if(/PI_TOKEN_INVALID|PI_TOKEN_REQUIRED|PI_VERIFY/i.test(m)){
+          try{LS.removeItem(ZSESS)}catch(_){}
+          zSetUser(null);openSheet('needpi');return;
+        }
+        if(/NOT_FOUND|LISTING_REQUIRED/i.test(m)){
+          toast(L('الإعلان مش في حسابك. حدّث إعلاناتي وجرب تاني.','That listing is not in your account. Refresh My listings and try again.'));
+          mineLoad(true);location.hash='#/my';return;
+        }
+        if(/PRICE_REQUIRED/i.test(m)){TRIED=1;STEP=3;draftSave();go();toast(t('price_zero'));return}
+        if(/BAD_FIELD/i.test(m)&&e.hint){toast(e.hint);return}
+        openSheet('pubfail');
+      });
+  });
 }
 
 /* ============================================================
