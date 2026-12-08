@@ -1880,6 +1880,7 @@ function publish(){
         toast(L('الإعلان مش في حسابك. حدّث إعلاناتي وجرب تاني.','That listing is not in your account. Refresh My listings and try again.'));
         mineLoad(true);location.hash='#/my';return;
       }
+      if(/PRICE_REQUIRED/i.test(m)){TRIED=1;STEP=3;draftSave();go();toast(t('price_zero'));return}
       if(/BAD_FIELD/i.test(m)&&e.hint){toast(e.hint);return}
       openSheet('pubfail');
     });
