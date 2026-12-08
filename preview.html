@@ -351,6 +351,17 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.7}
 .review .bd .kv:last-child{border:0}
 .review .bd .kv span{color:var(--mut)}
 .review .bd .kv b{font-size:12.5px;font-weight:600;text-align:end}
+.review .ph.empty{display:grid;place-items:center;align-content:center;gap:7px;color:var(--mut);font-size:12px;font-weight:600;background:var(--accent-soft)}
+.review .ph.empty .i{width:26px;height:26px;opacity:.75}
+.review .bd b.miss{color:var(--mut);font-weight:600}
+.review .bd .kv b.miss{color:var(--accent);font-weight:700}
+.reqnote{display:flex;gap:11px;align-items:flex-start;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:16px;padding:12px 14px;margin-top:14px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.reqnote .i{color:var(--accent);flex:none;margin-top:1px}
+.reqnote b{color:var(--ink);display:block;margin-bottom:2px}
+.lbl-req{color:var(--mut);font-size:10px;font-weight:700;margin-inline-start:5px;letter-spacing:.02em}
+.lbl-req.on{color:var(--accent)}
+.inp.bad{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.priceinp.bad{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 
 
 /* ---------- photo uploader ---------- */
@@ -547,6 +558,7 @@ ar:{
   f_age:'العمر بالشهور',f_desc:'وصف مختصر',
   f_desc_h:'اكتب عن طبعه، أكله، تطعيماته، وسبب البيع. الكلام الواضح بيقرّب المشتري.',
   f_price:'السعر بـ π',f_price_h:'سيبها فاضية لو تبنّي',
+  rev_no_title:'لسه مفيش عنوان',rev_no_photo:'لسه مفيش صور',rev_req:'مطلوب',rev_miss_h:'ناقص حاجتين قبل النشر',rev_miss_b:'العنوان والسعر لازم يكونوا مكتوبين. اللي مش مكتوب مش هيتحفظ ولا هيتخمّن.',rev_desc_tip:'الوصف مش إجباري، بس بيساعد اللي بيسأل.',rev_kind:'نوع الإعلان',
   f_kind:'الإعلان ده بيع ولا تبنّي؟',
   review_t:'راجع إعلانك',publish:'انشر الإعلان',back:'رجوع',next:'التالي',
   req:'اكتب عنوان للإعلان الأول',req_price:'اكتب سعر أو اختار تبنّي',
@@ -635,6 +647,7 @@ en:{
   f_age:'Age in months',f_desc:'Short description',
   f_desc_h:'Temperament, food, vaccinations, why you are selling. Clear words bring buyers.',
   f_price:'Price in π',f_price_h:'Leave empty for adoption',
+  rev_no_title:'No title yet',rev_no_photo:'No photos yet',rev_req:'Required',rev_miss_h:'Two things missing',rev_miss_b:'A title and a price have to be written. Nothing is filled in for you.',rev_desc_tip:'A description is optional, but it helps buyers ask fewer questions.',rev_kind:'Listing type',
   f_kind:'Is this a sale or an adoption?',
   review_t:'Check your listing',publish:'Publish listing',back:'Back',next:'Next',
   req:'Add a title first',req_price:'Set a price or choose adoption',
@@ -1139,6 +1152,7 @@ function screenSeller(id){
 const DRAFT0={type:'cats',kind:'sale',title:'',breed:'',ageM:'',sex:'male',vax:1,price:'',city:CITY,desc:''};
 let DRAFT=Object.assign({},DRAFT0);
 let STEP=1;
+let TRIED=0;
 let PHOTOS=(()=>{try{return JSON.parse(LS.getItem('zoox.photos')||'[]')||[]}catch(e){return[]}})();
 function photosSave(){try{LS.setItem('zoox.photos',JSON.stringify(PHOTOS))}catch(e){}}
 function addPhotos(files){
@@ -1169,6 +1183,7 @@ function copyTxt(txt){
 }
 function screenSell(){
   const u=CFG.SIGNED_IN&&CFG.USER&&CFG.USER.username;
+  const qs=Number(Q.get('step'));if(qs>=1&&qs<=3&&!window._qsDone){STEP=qs;window._qsDone=1}
   let h=phead('#/',t('sell_t'));
   h+='<div class="steps">'+[1,2,3].map(i=>'<i class="'+(STEP>=i?'on':'')+'"></i>').join('')+'</div>'+
      '<div class="steps-lbl">'+[t('step1'),t('step2'),t('step3')].map((x,i)=>STEP===i+1?'<b>'+esc(x)+'</b>':'<span>'+esc(x)+'</span>').join('')+'</div>';
@@ -1188,7 +1203,7 @@ function screenSell(){
   }
   if(STEP===2){
     h+='<div class="form">'+
-      '<div class="field"><label>'+esc(t('f_title'))+'</label><input class="inp" id="d-title" placeholder="'+esc(t('f_title_h'))+'" value="'+esc(DRAFT.title)+'"></div>'+
+      '<div class="field"><label>'+esc(t('f_title'))+'<span class="lbl-req'+((TRIED&&!String(DRAFT.title||'').trim())?' on':'')+'">'+esc(t('rev_req'))+'</span></label><input class="inp'+((TRIED&&!String(DRAFT.title||'').trim())?' bad':'')+'" id="d-title" placeholder="'+esc(t('f_title_h'))+'" value="'+esc(DRAFT.title)+'"></div>'+
       '<div class="field"><label>'+esc(t('f_breed'))+'</label><input class="inp" id="d-breed" placeholder="'+esc(t('f_breed_h'))+'" value="'+esc(DRAFT.breed)+'"></div>'+
       '<div class="field"><label>'+esc(t('f_age'))+'</label><input class="inp" id="d-age" type="number" inputmode="numeric" min="0" max="240" value="'+esc(DRAFT.ageM)+'"></div>'+
       '<div class="field"><label>'+esc(t('f_sex'))+'</label><div class="seg">'+
@@ -1202,19 +1217,33 @@ function screenSell(){
   }
   if(STEP===3){
     const c=catOf(DRAFT.type);
-    const pk=KINDPHOTO[DRAFT.type]||'dog';
+    const has=v=>String(v==null?'':v).trim()!=='';
+    const needTitle=!has(DRAFT.title), needPrice=(DRAFT.kind!=='adopt'&&!has(DRAFT.price));
+    const cover=PHOTOS[0];
+    const rows=[];
+    rows.push([t('f_type'),esc(LANG==='ar'?c.ar:c.en),0]);
+    if(has(DRAFT.breed))rows.push([t('f_breed'),esc(DRAFT.breed),0]);
+    if(has(DRAFT.ageM))rows.push([t('sp_age'),esc(ageTxt(DRAFT.ageM)),0]);
+    rows.push([t('sp_city'),esc(cityName()),0]);
+    rows.push([t('rev_kind'),esc(DRAFT.kind==='adopt'?t('adoption'):t('sale')),0]);
+    rows.push([t('f_price'),
+      DRAFT.kind==='adopt'?esc(t('adopt_badge'))
+        :(has(DRAFT.price)?('<bdi dir="ltr">'+num(DRAFT.price)+' π</bdi>'):esc(t('rev_req'))),
+      (DRAFT.kind!=='adopt'&&!has(DRAFT.price))?1:0]);
     h+='<div class="form">'+
-      '<div class="field"><label>'+esc(t('f_price'))+'</label><div class="priceinp"><input id="d-price" type="number" inputmode="numeric" min="0" placeholder="0" value="'+esc(DRAFT.price)+'" '+(DRAFT.kind==='adopt'?'disabled':'')+'><span>π</span></div>'+
+      '<div class="field"><label>'+esc(t('f_price'))+(DRAFT.kind!=='adopt'?'<span class="lbl-req'+((TRIED&&needPrice)?' on':'')+'">'+esc(t('rev_req'))+'</span>':'')+'</label>'+
+      '<div class="priceinp'+((TRIED&&needPrice)?' bad':'')+'"><input id="d-price" type="number" inputmode="numeric" min="0" placeholder="" value="'+esc(DRAFT.price)+'" '+(DRAFT.kind==='adopt'?'disabled':'')+'><span>π</span></div>'+
       '<div class="hint">'+esc(DRAFT.kind==='adopt'?t('adopt_note'):t('f_price_h'))+'</div></div>'+
-      '<div class="review"><div class="ph"><img src="'+(PHOTOS[0]||PH[pk])+'" alt=""></div><div class="bd">'+
-        '<b>'+esc(DRAFT.title||t('f_title_h'))+'</b>'+
-        '<div class="kv"><span>'+esc(t('f_type'))+'</span><b>'+esc(LANG==='ar'?c.ar:c.en)+'</b></div>'+
-        '<div class="kv"><span>'+esc(t('f_breed'))+'</span><b>'+esc(DRAFT.breed||'—')+'</b></div>'+
-        '<div class="kv"><span>'+esc(t('sp_age'))+'</span><b>'+esc(ageTxt(DRAFT.ageM))+'</b></div>'+
-        '<div class="kv"><span>'+esc(t('sp_city'))+'</span><b>'+esc(cityName())+'</b></div>'+
-        '<div class="kv"><span>'+esc(t('f_kind'))+'</span><b>'+esc(DRAFT.kind==='adopt'?t('adoption'):t('sale'))+'</b></div>'+
-        '<div class="kv"><span>'+esc(t('f_price'))+'</span><b>'+(DRAFT.kind==='adopt'?t('adopt_badge'):num(DRAFT.price||0)+' π')+'</b></div>'+
+      '<div class="review"><div class="ph'+(cover?'':' empty')+'">'+
+        (cover?'<img src="'+cover+'" alt="">':'<span>'+ic('camera')+'</span><span>'+esc(t('rev_no_photo'))+'</span>')+
+      '</div><div class="bd">'+
+        '<b class="'+(needTitle?'miss':'')+'">'+esc(needTitle?t('rev_no_title'):DRAFT.title)+'</b>'+
+        rows.map(function(r){return '<div class="kv"><span>'+esc(r[0])+'</span><b class="'+(r[2]?'miss':'')+'">'+r[1]+'</b></div>'}).join('')+
+        (has(DRAFT.desc)?'<div class="kv" style="display:block;padding-top:9px"><span>'+esc(t('f_desc'))+'</span><div dir="auto" style="font-size:12.5px;color:var(--ink2);line-height:1.75;margin-top:3px">'+esc(DRAFT.desc)+'</div></div>':'')+
       '</div></div>'+
+      ((needTitle||needPrice)
+        ? '<div class="reqnote">'+ic('info')+'<div><b>'+esc(t('rev_miss_h'))+'</b>'+esc(t('rev_miss_b'))+'</div></div>'
+        : (has(DRAFT.desc)?'':'<div class="hint" style="margin-top:14px">'+esc(t('rev_desc_tip'))+'</div>'))+
       '<div class="note" style="margin-top:14px">'+ic(u?'verified':'lock')+'<div style="flex:1">'+esc(u?t('sell_as',{u:u}):t('sell_guest'))+'</div></div>'+
     '</div>';
   }
@@ -1490,7 +1519,7 @@ document.addEventListener('click',e=>{
   const vx=tgt.closest('[data-vax]');
   if(vx){DRAFT.vax=vx.getAttribute('data-vax')==='1'?1:0;draftSave();go();return}
   if(tgt.closest('[data-stepnext]')){
-    if(STEP===2){readStep2();if(!DRAFT.title){toast(t('req'));return}}
+    if(STEP===2){readStep2();if(!String(DRAFT.title||'').trim()){TRIED=1;go();toast(t('req'));return}}
     STEP=Math.min(3,STEP+1);draftSave();go();return;
   }
   if(tgt.closest('[data-stepback]')){STEP=Math.max(1,STEP-1);go();return}
@@ -1597,8 +1626,9 @@ function piLogin(){
 const AT={dogs:'dog',cats:'cat',pigeons:'bird',birds:'bird',rabbits:'rabbit',fish:'other',other:'other'};
 function publish(){
   const title=(DRAFT.title||'').trim();
-  if(!title){toast(t('req'));return}
-  if(DRAFT.kind!=='adopt'&&(DRAFT.price===''||DRAFT.price==null)){toast(t('req_price'));return}
+  if(!title){TRIED=1;STEP=2;draftSave();go();toast(t('req'));return}
+  const priceTxt=String(DRAFT.price==null?'':DRAFT.price).trim();
+  if(DRAFT.kind!=='adopt'&&priceTxt===''){TRIED=1;STEP=3;draftSave();go();toast(t('req_price'));return}
   draftSave();
   if(!CFG.SIGNED_IN){openSheet('needpi');return}
   const tok=String((CFG.USER&&CFG.USER.token)||'');
@@ -1625,7 +1655,7 @@ function publish(){
       throw new Error(m||('HTTP '+r.status));
     }))
     .then(()=>{
-      DRAFT=Object.assign({},DRAFT0,{city:CITY});STEP=1;
+      DRAFT=Object.assign({},DRAFT0,{city:CITY});STEP=1;TRIED=0;
       try{LS.removeItem('zoox.draft')}catch(e){}
       toast(t('pub_ok'));
       return loadAll().then(()=>{location.hash='#/browse'});
