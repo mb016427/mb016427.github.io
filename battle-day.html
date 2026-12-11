@@ -73,6 +73,7 @@ h1{margin:0;font-size:18px;letter-spacing:.2px;font-weight:800;color:#fff}
 .bigres{font-size:30px;font-weight:900;text-align:center;margin:2px 0 0;color:#7dd3fc}
 .bigres.lose{color:#fca5a5}
 .bigres.tie{color:#fcd34d}
+.why{text-align:center;font-size:12px;color:#8fb6cf;font-weight:700;margin-top:3px}
 .squares{text-align:center;font-size:17px;letter-spacing:2px;margin:6px 0 0}
 .foot{text-align:center;font-size:11px;color:#5f8299;margin-top:10px;font-weight:600}
 .foot2{text-align:center;font-size:11.5px;color:#5f8299;font-weight:600;margin-top:2px;line-height:1.5}
@@ -313,19 +314,17 @@ function aiMove(mine,foes,rng){
 }
 function checkEnd(){
   if(S.over)return true;
-  if(alive('e')===0||alive('p')===0){endGame();return true}
+  if(alive('e')===0||alive('p')===0){endGame('wipe');return true}
   return false;
 }
 
 /* ---------- end ---------- */
 function outcomeOf(){
-  var pa=alive('p'),ea=alive('e'),php=hpSum('p'),ehp=hpSum('e');
+  var pa=alive('p'),ea=alive('e');
   if(ea===0)return 'win';
   if(pa===0)return 'lose';
   if(pa>ea)return 'win';
   if(ea>pa)return 'lose';
-  if(php>ehp)return 'win';
-  if(ehp>php)return 'lose';
   return 'tie';
 }
 function word(o){return o==='win'?'فوز':(o==='lose'?'خسارة':'تعادل')}
@@ -338,9 +337,9 @@ function resultText(){
   t+='\nالعب نفس المعركة: '+URL;
   return t;
 }
-function endGame(){
+function endGame(reason){
   if(S.over)return;
-  S.over=true;S.phase='over';S.outcome=outcomeOf();
+  S.over=true;S.phase='over';S.reason=reason||'wipe';S.outcome=outcomeOf();
   if(tick){clearInterval(tick);tick=null}
   var rec={o:S.outcome,a:S.acts,pa:alive('p'),ea:alive('e')};
   try{var k='bd_first_'+S.key;if(!localStorage.getItem(k))localStorage.setItem(k,JSON.stringify(rec))}catch(e){}
@@ -362,6 +361,7 @@ function showEnd(){
   cardEl.innerHTML=
     '<h2>معركة اليوم</h2><div class="sub">'+arabicDate()+'</div>'+
     '<div class="bigres '+cls+'">'+emo+'</div>'+
+    '<div class="why">'+(S.reason==='time'?'خلص الوقت':(o==='win'?'غرقت سفن العدو كلها':'غرقت سفنك كلها'))+'</div>'+
     '<div class="stats">'+
       '<div class="stat"><b>'+ar(S.acts)+'</b><span>أدوار</span></div>'+
       '<div class="stat"><b>'+ar(alive('p'))+'</b><span>سفنك الباقية</span></div>'+
@@ -423,7 +423,7 @@ function startGame(){
   tick=setInterval(function(){
     if(!S||S.over||S.phase!=='player')return;
     S.clock-=0.1;
-    if(S.clock<=0){S.clock=0;updateClock();endGame();return}
+    if(S.clock<=0){S.clock=0;updateClock();endGame('time');return}
     updateClock();
   },100);
 }
