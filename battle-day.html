@@ -378,16 +378,21 @@ function showEnd(){
   overlayEl.classList.remove('hide');
 }
 function copyText(t,btn){
-  var ok=function(){btn.textContent='اتنسخ ✓';btn.classList.add('copied')};
+  var settled=false;
+  var ok=function(){if(settled)return;settled=true;btn.textContent='اتنسخ ✓';btn.classList.add('copied')};
+  var fail=function(){if(settled)return;settled=true;btn.textContent='مقدرتش أنسخ، اختار النص بصباعك'};
   var fallback=function(){
     var ta=document.createElement('textarea');
     ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
     document.body.appendChild(ta);ta.focus();ta.select();
-    try{ta.setSelectionRange(0,t.length);document.execCommand('copy');ok()}catch(e){btn.textContent='مقدرتش أنسخ، اختار النص بصباعك'}
+    var done=false;
+    try{ta.setSelectionRange(0,t.length);done=document.execCommand('copy')}catch(e){done=false}
     document.body.removeChild(ta);
+    if(done)ok();else fail();
   };
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(t).then(ok,fallback);
+    try{navigator.clipboard.writeText(t).then(ok,fallback)}catch(e){fallback()}
+    setTimeout(function(){if(!settled)fallback()},900);
   }else fallback();
 }
 
