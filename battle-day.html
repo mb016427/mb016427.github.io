@@ -154,7 +154,8 @@ function newGame(){
       var r=rows[0],c=0,tries=0;
       do{r=rows[Math.floor(rng()*2)];c=Math.floor(rng()*N);tries++}while(used[r+','+c]&&tries<90);
       used[r+','+c]=1;
-      ships.push({id:side+i,side:side,r:r,c:c,hp:3,alive:true});
+      var h=side==='p'?4:2;
+      ships.push({id:side+i,side:side,r:r,c:c,hp:h,max:h,alive:true});
     }
   });
   S={key:key,seed:seed,ships:ships,turn:1,acts:0,clock:TOTAL,sel:null,over:false,phase:'start',windStart:(seed>>>5)%8,outcome:null};
@@ -190,7 +191,7 @@ function render(){
       if(ship){
         inner='<div class="ship">'+shipSVG(ship.side,sel&&sel.id===ship.id)+'</div>';
         var pips='';
-        for(var k=0;k<3;k++){pips+='<span class="pip'+(ship.side==='e'?' e':'')+(k<ship.hp?'':' off')+'"></span>'}
+        for(var k=0;k<ship.max;k++){pips+='<span class="pip'+(ship.side==='e'?' e':'')+(k<ship.hp?'':' off')+'"></span>'}
         inner+='<div class="pips">'+pips+'</div>';
       }
       html+='<div class="'+cls+'" data-r="'+r+'" data-c="'+c+'">'+extra+inner+'</div>';
@@ -333,7 +334,7 @@ function resultText(){
   var pa=alive('p'),ea=alive('e');
   var t='⚓ معركة اليوم · '+monthDay();
   t+='\nنتيجتي: '+word(S.outcome)+' · '+ar(S.acts)+' أدوار';
-  t+='\nسفني: '+sq(pa,'🟦')+'   العدو: '+(ea?sq(ea,'🟥'):'ولا واحدة');
+  t+='\nسفني: '+(pa?sq(pa,'🟦'):'ولا واحدة')+'   العدو: '+(ea?sq(ea,'🟥'):'ولا واحدة');
   t+='\nالعب نفس المعركة: '+URL;
   return t;
 }
@@ -364,7 +365,7 @@ function showEnd(){
     '<div class="stats">'+
       '<div class="stat"><b>'+ar(S.acts)+'</b><span>أدوار</span></div>'+
       '<div class="stat"><b>'+ar(alive('p'))+'</b><span>سفنك الباقية</span></div>'+
-      '<div class="stat"><b>'+ar(alive('e'))+'</b><span>سفن العدو</span></div>'+
+      '<div class="stat"><b>'+ar(3-alive('e'))+'</b><span>غرقت من العدو</span></div>'+
     '</div>'+
     firstHtml+
     '<div class="resbox" id="resbox"></div>'+
