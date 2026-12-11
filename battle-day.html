@@ -11,11 +11,11 @@
 html,body{margin:0;padding:0;background:#06131f;color:#eaf6ff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
 body{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;
  background:radial-gradient(120% 80% at 50% 0%,#0b2c44 0%,#06131f 60%,#030b12 100%);}
-#app{width:100%;max-width:430px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+#app{width:100%;max-width:430px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:100dvh}
 header{display:flex;flex-direction:column;gap:8px}
 .r1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-h1{margin:0;font-size:21px;letter-spacing:.2px;font-weight:800;color:#fff}
-#today{font-size:12.5px;color:#8fb6cf;font-weight:600;white-space:nowrap}
+h1{margin:0;font-size:18px;letter-spacing:.2px;font-weight:800;color:#fff}
+#today{font-size:11px;color:#8fb6cf;font-weight:600;white-space:nowrap}
 .clockwrap{position:relative;height:12px;border-radius:99px;background:#0d2537;overflow:hidden;border:1px solid #17405c}
 #clockfill{position:absolute;inset:0;width:100%;transform-origin:right center;background:linear-gradient(90deg,#22c55e,#84cc16);transition:transform .12s linear,background .3s}
 #clockfill.warn{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
@@ -75,6 +75,7 @@ h1{margin:0;font-size:21px;letter-spacing:.2px;font-weight:800;color:#fff}
 .bigres.tie{color:#fcd34d}
 .squares{text-align:center;font-size:17px;letter-spacing:2px;margin:6px 0 0}
 .foot{text-align:center;font-size:11px;color:#5f8299;margin-top:10px;font-weight:600}
+.foot2{text-align:center;font-size:11.5px;color:#5f8299;font-weight:600;margin-top:2px;line-height:1.5}
 .copied{color:#86efac}
 </style>
 </head>
@@ -91,6 +92,7 @@ h1{margin:0;font-size:21px;letter-spacing:.2px;font-weight:800;color:#fff}
   </header>
   <div class="boardwrap"><div class="board" id="board"></div></div>
   <div class="hint" id="hint">دوس «ابدأ» عشان تبدأ المعركة</div>
+  <div class="foot2">كل الناس بتلعب نفس المعركة النهاردة · معاك ٦٠ ثانية</div>
 </div>
 <div class="overlay" id="overlay"><div class="card" id="card"></div></div>
 <script>
