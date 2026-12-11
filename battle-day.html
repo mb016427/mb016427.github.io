@@ -403,11 +403,7 @@ function showStart(){
     '<button class="btn" id="startbtn">ابدأ المعركة</button>'+
     '<div class="foot">من غير تسجيل ولا تحميل</div>';
   $('startbtn').onclick=function(){startGame()};
-  overlayEl.classList.add('hide');
-  cardEl.style.display='none';
-  overlayEl.style.display='flex';
   overlayEl.classList.remove('hide');
-  cardEl.style.display='';
 }
 function startGame(){
   overlayEl.classList.add('hide');
