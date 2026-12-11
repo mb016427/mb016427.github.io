@@ -15,7 +15,7 @@ body{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;
 header{display:flex;flex-direction:column;gap:8px}
 .r1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 h1{margin:0;font-size:18px;letter-spacing:.2px;font-weight:800;color:#fff}
-#today{font-size:11px;color:#8fb6cf;font-weight:600;white-space:nowrap}
+#today{font-size:11.5px;color:#8fb6cf;font-weight:600;margin-top:-7px}
 .clockwrap{position:relative;height:12px;border-radius:99px;background:#0d2537;overflow:hidden;border:1px solid #17405c}
 #clockfill{position:absolute;inset:0;width:100%;transform-origin:right center;background:linear-gradient(90deg,#22c55e,#84cc16);transition:transform .12s linear,background .3s}
 #clockfill.warn{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
@@ -82,7 +82,8 @@ h1{margin:0;font-size:18px;letter-spacing:.2px;font-weight:800;color:#fff}
 <body>
 <div id="app">
   <header>
-    <div class="r1"><h1>معركة اليوم</h1><div id="today">النهاردة</div></div>
+    <div class="r1"><h1>معركة اليوم</h1></div>
+    <div id="today">النهاردة</div>
     <div class="clockwrap"><div id="clockfill"></div></div>
     <div class="r2">
       <div class="chip" id="turnchip">الدور <b>1</b></div>
